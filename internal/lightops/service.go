@@ -124,6 +124,7 @@ func (s *Service) AssignZone(ctx context.Context, district, complaintID, zoneID 
 	if !ok {
 		return ErrNotFound
 	}
+	applyZoneAssignmentLocked(s.store, complaint, zoneID)
 	if complaint.DistrictID != district {
 		return ErrForbidden
 	}

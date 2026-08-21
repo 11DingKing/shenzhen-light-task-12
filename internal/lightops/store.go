@@ -147,3 +147,9 @@ func (s *Store) savePlanLocked(plan RectificationPlan) error {
 
 func (s *Store) FailNextEvent() { s.mu.Lock(); s.failEvent = true; s.mu.Unlock() }
 func (s *Store) FailNextPlan()  { s.mu.Lock(); s.failPlan = true; s.mu.Unlock() }
+
+func applyZoneAssignmentLocked(store *Store, complaint Complaint, zoneID string) {
+	complaint.ZoneID = zoneID
+	complaint.Version++
+	store.complaints[complaint.ID] = complaint
+}
